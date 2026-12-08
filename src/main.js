@@ -30,8 +30,8 @@ const icons = {
   information: '<svg viewBox="0 0 48 48"><rect x="7" y="7" width="14" height="14" rx="2"/><rect x="27" y="7" width="14" height="8" rx="2"/><rect x="27" y="21" width="14" height="20" rx="2"/><rect x="7" y="27" width="14" height="14" rx="2"/></svg>',
   research: '<svg viewBox="0 0 48 48"><circle cx="21" cy="20" r="12"/><path d="m30 29 11 11M15 20h12m-6-6v12"/></svg>',
   argument: '<svg viewBox="0 0 48 48"><path d="M7 10h34v23H23l-9 8v-8H7V10Z"/><path d="M14 18h20m-20 7h14"/></svg>',
-  diagram: '<svg viewBox="0 0 48 48"><circle cx="24" cy="9" r="5"/><circle cx="10" cy="38" r="5"/><circle cx="24" cy="38" r="5"/><circle cx="38" cy="38" r="5"/><path d="M24 14v9M10 23h28m-28 0v10m14-10v10m14-10v10"/></svg>',
-  table: '<svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="32" rx="2"/><path d="M6 18h36M6 29h36M18 18v22m12-22v22"/></svg>',
+  diagrams: '<svg viewBox="0 0 48 48"><circle cx="24" cy="9" r="5"/><circle cx="10" cy="38" r="5"/><circle cx="24" cy="38" r="5"/><circle cx="38" cy="38" r="5"/><path d="M24 14v9M10 23h28m-28 0v10m14-10v10m14-10v10"/></svg>',
+  tables: '<svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="32" rx="2"/><path d="M6 18h36M6 29h36M18 18v22m12-22v22"/></svg>',
   explain: '<svg viewBox="0 0 48 48"><path d="M11 5h19l8 8v30H11V5Z"/><path d="M29 5v9h9M17 22h15M17 28h15M17 34h10"/></svg>'
 };
 const topics = [
