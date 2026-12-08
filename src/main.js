@@ -14,7 +14,7 @@ const hero = () => `<section class="hero" aria-labelledby="hero-title">
     <div class="visual-layer layer-relief" data-layer="relief"><div class="layer-motion"><img src="./assets/hero-scene/paper-relief.webp" alt=""></div></div>
     <div class="visual-layer layer-silk-front" data-layer="silk-front"><div class="layer-motion"><img src="./assets/hero-scene/silk-front.webp" alt=""></div></div>
   </div></div>
-  <h1 id="hero-title" class="hero-title"><span class="title-line"><span>Почему</span></span><span class="title-line"><span>твой дизайн</span></span><span class="title-line title-accent"><span>работает?</span></span></h1>
+  <h1 id="hero-title" class="hero-title"><span class="title-line"><span>Можешь<span class="hero-title-mobile-break"></span> объяснить</span></span><span class="title-line"><span>своё <span class="title-accent">решение?</span></span></span></h1>
   <div class="skill-slider" role="slider" tabindex="0" aria-label="Проверь свои навыки" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Перетащи ручку вправо, чтобы проверить свои навыки"><div class="slider-track"><span class="slider-label" aria-hidden="true">Проверь свои навыки</span><span class="slider-thumb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M12 5l7 7-7 7"/></svg></span></div></div>
 </section>`;
 
@@ -29,28 +29,35 @@ const icons = {
   thinking: '<svg viewBox="0 0 48 48"><path d="M10 9h28v22H23l-9 8v-8h-4V9Z"/><path d="M17 17h14M17 23h10"/></svg>',
   information: '<svg viewBox="0 0 48 48"><rect x="7" y="7" width="14" height="14" rx="2"/><rect x="27" y="7" width="14" height="8" rx="2"/><rect x="27" y="21" width="14" height="20" rx="2"/><rect x="7" y="27" width="14" height="14" rx="2"/></svg>',
   research: '<svg viewBox="0 0 48 48"><circle cx="21" cy="20" r="12"/><path d="m30 29 11 11M15 20h12m-6-6v12"/></svg>',
-  argument: '<svg viewBox="0 0 48 48"><path d="M7 10h34v23H23l-9 8v-8H7V10Z"/><path d="M14 18h20m-20 7h14"/></svg>'
+  argument: '<svg viewBox="0 0 48 48"><path d="M7 10h34v23H23l-9 8v-8H7V10Z"/><path d="M14 18h20m-20 7h14"/></svg>',
+  diagram: '<svg viewBox="0 0 48 48"><circle cx="24" cy="9" r="5"/><circle cx="10" cy="38" r="5"/><circle cx="24" cy="38" r="5"/><circle cx="38" cy="38" r="5"/><path d="M24 14v9M10 23h28m-28 0v10m14-10v10m14-10v10"/></svg>',
+  table: '<svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="32" rx="2"/><path d="M6 18h36M6 29h36M18 18v22m12-22v22"/></svg>',
+  explain: '<svg viewBox="0 0 48 48"><path d="M11 5h19l8 8v30H11V5Z"/><path d="M29 5v9h9M17 22h15M17 28h15M17 34h10"/></svg>'
 };
 const topics = [
-  ['composition','Композиция','Баланс, фокус и структура'],
-  ['typography','Типографика','Иерархия, читаемость и акценты'],
-  ['color','Цвет','Смысл, контраст и восприятие'],
-  ['perception','Психология восприятия','Как человек считывает информацию'],
-  ['infographic','Инфографика','Визуализация данных и смыслов'],
-  ['industrial','Промышленный дизайн','Форма, функция и ограничения'],
-  ['hierarchy','Визуальная иерархия','Порядок считывания и визуальные якоря'],
-  ['thinking','Дизайнерское мышление','Проблема, цель и выбор решения'],
-  ['information','Информационный дизайн','Структура и ясность сложных материалов'],
-  ['research','Дизайн-исследования','Решения на основании исследований'],
-  ['argument','Аргументация','Обоснование и сравнение решений']
+  ['thinking','Дизайнерское мышление','Дизайн','Проблема и решение'],
+  ['composition','Композиция','Дизайн','Баланс и структура'],
+  ['hierarchy','Визуальная иерархия и якоря','Дизайн','Порядок внимания'],
+  ['typography','Типографика','Дизайн','Читаемость и акценты'],
+  ['color','Цвет','Дизайн','Контраст и смысл'],
+  ['perception','Психология восприятия','Дизайн','Как мы воспринимаем'],
+  ['information','Информационный дизайн','Дизайн','Ясность и структура'],
+  ['infographic','Инфографика','Аналитика','Визуализация данных'],
+  ['diagrams','Диаграммы и схемы','Аналитика','Связи и логика'],
+  ['tables','Таблицы и данные','Аналитика','Сравнение и данные'],
+  ['research','Дизайн-исследования','Методология','Методы и выводы'],
+  ['industrial','Промышленный дизайн','Дизайн','Форма и функция'],
+  ['limitations','Функции и ограничения продукта','Методология','Требования и выбор'],
+  ['argument','Аргументация решений','Коммуникация','Обоснование выбора'],
+  ['explain','Объяснение сложного','Коммуникация','Понятно о сложном']
 ];
 
 const topicScreen = () => `<section class="topics-screen" aria-labelledby="topics-title">
   <svg class="svg-filters" aria-hidden="true" focusable="false"><filter id="topicSilkWarp"><feTurbulence type="fractalNoise" baseFrequency=".008 .022" numOctaves="2" seed="8" result="grain"><animate attributeName="baseFrequency" values=".008 .022;.009 .025;.008 .022" dur="8s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="grain" scale="11" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
   <div class="topics-backdrop" aria-hidden="true"><img class="topics-ribbon topics-ribbon-back" src="./assets/hero-scene/silk-back.webp" alt=""><img class="topics-ribbon topics-ribbon-front" src="./assets/hero-scene/silk-front.webp" alt=""></div>
   <div class="topics-layout">
-    <header class="topics-header"><button class="home-button" type="button" aria-label="На главную"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg></button><h1 id="topics-title">Выбери темы<br><span>для проверки</span></h1><p>Отметь разделы, которые хочешь проверить.<br class="desktop-break"> Можно выбрать несколько.</p></header>
-    <div class="topics-list" role="group" aria-label="Темы для проверки">${topics.map(([id,label,description],i)=>`<button class="topic-card${topicSelection.has(id)?' is-selected':''}" type="button" role="switch" aria-checked="${topicSelection.has(id)}" data-topic="${id}" style="--card-order:${i}"><span class="topic-icon" aria-hidden="true">${icons[id]}</span><span class="topic-copy"><span class="topic-name">${label}</span><span class="topic-description">${description}</span></span><span class="topic-toggle" aria-hidden="true"><span></span></span></button>`).join('')}</div>
+    <header class="topics-header"><button class="home-button" type="button" aria-label="На главную"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg></button><h1 id="topics-title">Выбери темы<br><span>для проверки</span></h1><p>Отметь направления, в которых хочешь проверить знания и умение аргументировать решения.</p></header>
+    <div class="topics-list" role="group" aria-label="Темы для проверки">${topics.map(([id,label,category,description],i)=>`<button class="topic-card${topicSelection.has(id)?' is-selected':''}" type="button" role="switch" aria-checked="${topicSelection.has(id)}" data-topic="${id}" style="--card-order:${i}"><span class="topic-icon" aria-hidden="true">${icons[id]}</span><span class="topic-copy"><span class="topic-category">${category}</span><span class="topic-name">${label}</span><span class="topic-description">${description}</span></span><span class="topic-toggle" aria-hidden="true"><span></span></span></button>`).join('')}</div>
     <footer class="topics-footer"><button class="start-check" type="button"${topicSelection.size?'':' disabled'}>Проверить себя</button><p class="topics-status" role="status" aria-live="polite"></p></footer>
   </div>
 </section>`;
