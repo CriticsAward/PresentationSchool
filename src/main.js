@@ -25,6 +25,7 @@ const icons = {
   perception: '<svg viewBox="0 0 48 48"><path d="M4 24s7-13 20-13 20 13 20 13-7 13-20 13S4 24 4 24Z"/><circle cx="24" cy="24" r="7"/></svg>',
   infographic: '<svg viewBox="0 0 48 48"><path d="M8 39V27h8v12H8Zm12 0V17h8v22h-8Zm12 0V8h8v31h-8Z"/></svg>',
   industrial: '<svg viewBox="0 0 48 48"><path d="m24 5 18 10v19L24 44 6 34V15L24 5Z"/><path d="M6 15l18 10 18-10M24 25v19"/></svg>',
+  limitations: '<svg viewBox="0 0 48 48"><path d="m24 5 18 10v19L24 44 6 34V15L24 5Z"/><path d="M6 15l18 10 18-10M24 25v19"/></svg>',
   hierarchy: '<svg viewBox="0 0 48 48"><circle cx="24" cy="13" r="6"/><circle cx="12" cy="35" r="5"/><circle cx="36" cy="35" r="5"/><path d="M24 19v7m0 0H12v4m12-4h12v4"/></svg>',
   thinking: '<svg viewBox="0 0 48 48"><path d="M10 9h28v22H23l-9 8v-8h-4V9Z"/><path d="M17 17h14M17 23h10"/></svg>',
   information: '<svg viewBox="0 0 48 48"><rect x="7" y="7" width="14" height="14" rx="2"/><rect x="27" y="7" width="14" height="8" rx="2"/><rect x="27" y="21" width="14" height="20" rx="2"/><rect x="7" y="27" width="14" height="14" rx="2"/></svg>',
@@ -47,7 +48,7 @@ const topics = [
   ['tables','Таблицы и данные','Аналитика','Сравнение и данные'],
   ['research','Дизайн-исследования','Методология','Методы и выводы'],
   ['industrial','Промышленный дизайн','Дизайн','Форма и функция'],
-  ['limitations','Функции и ограничения продукта','Методология','Требования и выбор'],
+  ['limitations','Функции и ограничения продукта','Продукт','Требования и выбор'],
   ['argument','Аргументация решений','Коммуникация','Обоснование выбора'],
   ['explain','Объяснение сложного','Коммуникация','Понятно о сложном']
 ];
@@ -57,7 +58,7 @@ const topicScreen = () => `<section class="topics-screen" aria-labelledby="topic
   <div class="topics-backdrop" aria-hidden="true"><img class="topics-ribbon topics-ribbon-back" src="./assets/hero-scene/silk-back.webp" alt=""><img class="topics-ribbon topics-ribbon-front" src="./assets/hero-scene/silk-front.webp" alt=""></div>
   <div class="topics-layout">
     <header class="topics-header"><button class="home-button" type="button" aria-label="На главную"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg></button><h1 id="topics-title">Выбери темы<br><span>для проверки</span></h1><p>Отметь направления, в которых хочешь проверить знания и умение аргументировать решения.</p></header>
-    <div class="topics-list" role="group" aria-label="Темы для проверки">${topics.map(([id,label,category,description],i)=>`<button class="topic-card${topicSelection.has(id)?' is-selected':''}" type="button" role="switch" aria-checked="${topicSelection.has(id)}" data-topic="${id}" style="--card-order:${i}"><span class="topic-icon" aria-hidden="true">${icons[id]}</span><span class="topic-copy"><span class="topic-category">${category}</span><span class="topic-name">${label}</span><span class="topic-description">${description}</span></span><span class="topic-toggle" aria-hidden="true"><span></span></span></button>`).join('')}</div>
+    <div class="topics-list" role="group" aria-label="Темы для проверки">${topics.map(([id,label,category,description],i)=>`<button class="topic-card${topicSelection.has(id)?' is-selected':''}" type="button" role="switch" aria-checked="${topicSelection.has(id)}" data-topic="${id}" style="--card-order:${i}"><span class="topic-icon" aria-hidden="true">${icons[id]}</span><span class="topic-copy"><span class="topic-category" data-category="${category}">${category}</span><span class="topic-name">${label}</span><span class="topic-description">${description}</span></span><span class="topic-toggle" aria-hidden="true"><span></span></span></button>`).join('')}</div>
     <footer class="topics-footer"><button class="start-check" type="button"${topicSelection.size?'':' disabled'}>Проверить себя</button><p class="topics-status" role="status" aria-live="polite"></p></footer>
   </div>
 </section>`;
