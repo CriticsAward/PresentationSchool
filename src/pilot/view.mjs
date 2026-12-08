@@ -1,4 +1,4 @@
-import {task,theory,theoryExamples} from './data.mjs';
+import {task,theory,theoryExamples} from './data.mjs?v=14';
 import {analyzeAnswer} from './analyzer.mjs';
 const session={draft:'',submitted:null};
 export function renderPilot(app,{onBack,mixed=false}){
