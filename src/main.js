@@ -1,6 +1,6 @@
 import {task, theory, theoryExamples} from './pilot/data.mjs?v=17';
-import {topics,questions,difficultySeconds} from './pilot/quiz-bank.mjs?v=20';
-import {sceneSvg} from './pilot/quiz-view.mjs?v=20';
+import {topics,questions,difficultySeconds} from './pilot/quiz-bank.mjs?v=22';
+import {sceneSvg} from './pilot/quiz-view.mjs?v=22';
 const app = document.querySelector('#app');
 const topicSelection = new Set();
 const selectedDifficulties = new Set(['basic','medium','advanced']);
