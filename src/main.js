@@ -1,6 +1,6 @@
 import {task, theory, theoryExamples} from './pilot/data.mjs?v=17';
-import {topics,questions,difficultySeconds} from './pilot/quiz-bank.mjs?v=19';
-import {sceneSvg} from './pilot/quiz-view.mjs?v=19';
+import {topics,questions,difficultySeconds} from './pilot/quiz-bank.mjs?v=20';
+import {sceneSvg} from './pilot/quiz-view.mjs?v=20';
 const app = document.querySelector('#app');
 const topicSelection = new Set();
 const selectedDifficulties = new Set(['basic','medium','advanced']);
@@ -35,7 +35,7 @@ const topicScreen = () => `<section class="topics-screen" aria-labelledby="topic
   <div class="topics-layout">
     <header class="topics-header"><button class="home-button" type="button" aria-label="На главную"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg></button><h1 id="topics-title">Выбери темы<br><span>для проверки</span></h1><p>Отметь направления, в которых хочешь проверить понимание принципов графического дизайна.</p></header>
     <div class="topics-controls">
-      <div class="topics-controls-row"><div class="filter-wrap"><button class="filter-button" type="button" aria-expanded="false" aria-controls="duration-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7z"/></svg><span>Время: без ограничений</span></button><div id="duration-menu" class="filter-menu" role="group" aria-label="Фильтр по времени"><button type="button" data-limit="" aria-pressed="true">Без ограничений</button><button type="button" data-limit="10" aria-pressed="false">До 10 мин.</button><button type="button" data-limit="15" aria-pressed="false">До 15 мин.</button><button type="button" data-limit="20" aria-pressed="false">До 20 мин.</button><button type="button" class="filter-reset">Сбросить всё</button></div></div><button class="select-visible" type="button" aria-pressed="false"><span class="select-circle" aria-hidden="true"></span><span class="select-label">Выбрать все видимые</span></button></div>
+      <div class="topics-controls-row"><div class="filter-wrap"><button class="filter-button" type="button" aria-expanded="false" aria-controls="duration-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7z"/></svg><span>Время: без ограничений</span></button><div id="duration-menu" class="filter-menu" hidden role="group" aria-label="Фильтр по времени"><button type="button" data-limit="" aria-pressed="true">Без ограничений</button><button type="button" data-limit="10" aria-pressed="false">До 10 мин.</button><button type="button" data-limit="15" aria-pressed="false">До 15 мин.</button><button type="button" data-limit="20" aria-pressed="false">До 20 мин.</button><button type="button" class="filter-reset">Сбросить всё</button></div></div><button class="select-visible" type="button" aria-pressed="false"><span class="select-circle" aria-hidden="true"></span><span class="select-label">Выбрать все видимые</span></button></div>
       <div class="difficulty-controls" role="group" aria-label="Фильтр по сложности"><span class="difficulty-label">Сложность</span><button type="button" data-difficulty="basic" aria-pressed="true">Базовый</button><button type="button" data-difficulty="medium" aria-pressed="true">Средний</button><button type="button" data-difficulty="advanced" aria-pressed="true">Продвинутый</button></div>
       <p class="filter-summary" aria-live="polite" hidden></p><p class="duration-note">Время ориентировочное: 30 / 60 / 90 секунд на вопрос по уровню. Это не таймер.</p>
     </div>
