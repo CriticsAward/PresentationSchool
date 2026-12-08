@@ -1,7 +1,10 @@
+import {renderPilot} from './pilot/view.mjs?v=12';
 const app = document.querySelector('#app');
 const answerKey = 'visual-hierarchy-pilot-answer';
 const topicSelection = new Set();
 let cleanupHero = () => {};
+let cleanupPilot = () => {};
+let pilotQueue = [];
 
 const mentor = '<img class="mentor-art" src="./assets/mentor.webp" alt="Нарисованный наставник показывает дизайн на листе" width="1024" height="1536">';
 const hero = () => `<section class="hero" aria-labelledby="hero-title">
@@ -56,9 +59,11 @@ function attachHero() {
 }
 
 function handleFutureTest(selectedTopicIds) {
-  const status=app.querySelector('.topics-status');
-  status.textContent=`Тест по выбранным темам пока готовится. Выбрано тем: ${selectedTopicIds.length}.`;
+  pilotQueue = selectedTopicIds.filter(id => id === 'composition');
+  if (!pilotQueue.length) { app.querySelector('.topics-status').textContent='Для выбранных тем задания пока готовятся. Доступно пилотное задание по композиции.'; return; }
+  history.pushState({view:'pilot'},'', '#exercise'); renderExercise();
 }
+function renderExercise(){ cleanupHero(); cleanupPilot(); cleanupPilot=renderPilot(app,{mixed:topicSelection.size>1,onBack:()=>{cleanupPilot();cleanupPilot=()=>{};history.pushState({view:'topics'},'','#topics');renderTopics();}});window.scrollTo(0,0); }
 function renderTopics() {
   cleanupHero();
   const available = new Set(topics.map(([id]) => id));
@@ -97,6 +102,6 @@ function renderTopics() {
 }
 
 function renderLesson(){cleanupHero();app.innerHTML=lesson();const form=app.querySelector('form'),area=form.answer,analysis=app.querySelector('.analysis'),speech=app.querySelector('.speech'),row=app.querySelector('.mentor-row');const saved=localStorage.getItem(answerKey);if(saved){area.value=saved;showAnalysis(false)}function showAnalysis(scroll){analysis.hidden=false;row.dataset.state='complete';speech.textContent='Ответ сохранён. Теперь сравни свою мысль с примером разбора — совпадать слово в слово не нужно.';app.querySelector('.save-message').textContent='Ответ сохранён на этом устройстве.';if(scroll)analysis.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})}form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;try{localStorage.setItem(answerKey,area.value.trim())}catch{app.querySelector('.save-message').textContent='Не удалось сохранить ответ на устройстве.';return}showAnalysis(true)});app.querySelector('.back').addEventListener('click',()=>{history.pushState({view:'hero'},'','#');attachHero();window.scrollTo(0,0)})}
-window.addEventListener('popstate',()=>{location.hash==='#lesson'?renderLesson():location.hash==='#topics'?renderTopics():attachHero()});
-location.hash==='#lesson'?renderLesson():location.hash==='#topics'?renderTopics():attachHero();
+window.addEventListener('popstate',()=>{cleanupPilot();cleanupPilot=()=>{};location.hash==='#exercise'?renderExercise():location.hash==='#lesson'?renderLesson():location.hash==='#topics'?renderTopics():attachHero()});
+location.hash==='#exercise'?renderExercise():location.hash==='#lesson'?renderLesson():location.hash==='#topics'?renderTopics():attachHero();
 
