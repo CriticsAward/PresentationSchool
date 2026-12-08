@@ -1,4 +1,4 @@
-import {renderPilot} from './pilot/view.mjs?v=12';
+import {renderPilot} from './pilot/view.mjs?v=13';
 const app = document.querySelector('#app');
 const answerKey = 'visual-hierarchy-pilot-answer';
 const topicSelection = new Set();
